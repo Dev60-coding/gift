@@ -5,7 +5,7 @@ const hamburger = document.getElementById('hamburger');
 const navMenu = document.getElementById('nav-menu');
 
 hamburger.addEventListener('click', () => {
-  navMenu.classList.toggle('active');
+    navMenu.classList.toggle('active');
 });
 
 const confettiContainer = document.getElementById("confetti");
@@ -148,40 +148,50 @@ giftBox.addEventListener("keydown", (event) => {
 });
 
 
-const candles = document.querySelectorAll(".candle");
+
+// CAKE CANDLE INTERACTION
+
+const candles = document.querySelectorAll(".candles .candle");
 const wishMessage = document.getElementById("wishMessage");
-const cake = document.getElementById("cake");
-const fireworks = document.getElementById("fireworks");
 
 let blownCandles = 0;
-let celebrationStarted = false;
 
 candles.forEach((candle) => {
+
     candle.addEventListener("click", () => {
 
-        // Prevent blowing out the same candle twice
-        if (candle.classList.contains("blown")) {
-            return;
-        }
+        if (candle.classList.contains("blown")) return;
 
-        // Extinguish the flame
         candle.classList.add("blown");
 
         blownCandles++;
 
-        // Check whether all seven candles are out
-        if (blownCandles === 7) {
+        console.log("Candles blown:", blownCandles);
+
+        if (blownCandles === candles.length) {
+
             wishMessage.textContent =
-                "happy new year aur Happy 18th birthday emannn congratulations";
+                "Happy New Year aur Happy Birthday Eman!!! Congratulations ❤️";
+
+            console.log("All candles extinguished!");
 
             startCelebration();
 
         } else {
+
             wishMessage.textContent =
-                `${7 - blownCandles} candles rehti hain. baki bhi blow kro`;
+                `Apne ${blownCandles} candles bujha di! Abhi ${candles.length - blownCandles} baqi hain.`;
+
         }
+
     });
+
 });
+
+let celebrationStarted = false;
+
+const cake = document.getElementById("cake");
+const fireworks = document.getElementById("fireworks");
 
 function startCelebration() {
 
@@ -198,7 +208,7 @@ function startCelebration() {
 
     // Start fireworks
     launchFireworks();
-    
+
 }
 
 document.getElementById("closePopup").addEventListener("click", () => {
@@ -322,129 +332,42 @@ closeLetter.addEventListener("click", () => {
 
 });
 
-// // SECTION 4 — WRITE BACK
+// SECTION 4 — INTERACTIVE EXPERIENCE
 
-// const replyForm = document.getElementById("replyForm");
-// const replyMessage = document.getElementById("replyMessage");
-// const sendMessage = document.getElementById("sendMessage");
-// const replyStatus = document.getElementById("replyStatus");
+// SECTION 4 — HIDDEN NOTES
 
-// replyForm.addEventListener("submit", async (event) => {
-//     event.preventDefault();
+const noteCards = document.querySelectorAll(".note-card");
+const notesStatus = document.getElementById("notesStatus");
 
-//     const message = replyMessage.value.trim();
+let openedNotes = 0;
 
-//     if (!message) return;
+noteCards.forEach((card) => {
+    card.addEventListener("click", () => {
 
-//     sendMessage.disabled = true;
-//     sendMessage.textContent = "Sending...";
-//     replyStatus.textContent = "";
+        if (card.classList.contains("opened")) return;
 
-//     try {
-//         const response = await fetch(
-//             "https://formsubmit.co/ajax/snuper1512@gmail.com",
-//             {
-//                 method: "POST",
-//                 headers: {
-//                     "Content-Type": "application/json",
-//                     "Accept": "application/json"
-//                 },
-//                 body: JSON.stringify({
-//                     message: message,
-//                     _subject: "A new message from your birthday website"
-//                 })
-//             }
-//         );
+        card.classList.add("opened");
+        openedNotes++;
 
-//         const result = await response.json();
+        // Update the counter on the website
+        notesStatus.textContent = `${openedNotes} of 3 notes discovered`;
 
-//         console.log("FormSubmit response:", result);
+        console.log("Notes opened:", openedNotes);
 
-//         if (String(result.success).toLowerCase() === "true") {
-//             replyStatus.textContent =
-//                 "a sparrow has recieved your message";
+        const message = card.querySelector(".note-message");
 
-//             replyForm.reset();
-
-//         } else {
-//             replyStatus.textContent =
-//                 "ager ap ye dekh rahi ho toh ammar ko batao. (error1 hai)";
-
-//             console.error("FormSubmit error:", result.message);
-//         }
-
-//     } catch (error) {
-//         replyStatus.textContent =
-//             "ager ap ye dekh rahi ho toh ammar ko batao. (error2 hai)";
-
-//         console.error("Submission error:", error);
-
-//     } finally {
-//         sendMessage.disabled = false;
-//         sendMessage.innerHTML = 'Send your message <span>✦</span>';
-//     }
-// });
-
-
-// SECTION 4 — WRITE BACK
-
-const replyForm = document.getElementById("replyForm");
-const replyMessage = document.getElementById("replyMessage");
-const sendMessage = document.getElementById("sendMessage");
-const replyStatus = document.getElementById("replyStatus");
-
-
-replyForm.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    const message = replyMessage.value.trim();
-
-    if (!message) return;
-
-    sendMessage.disabled = true;
-    sendMessage.textContent = "sending...";
-    replyStatus.textContent = "ja raha hai message...";
-
-    try {
-        const response = await fetch(
-            "https://formsubmit.co/ajax/snuper1512@gmail.com",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Accept": "application/json"
-                },
-                body: JSON.stringify({
-                    message: message,
-                    _subject: "A new message from your birthday website"
-                })
-            }
-        );
-
-        const result = await response.json();
-
-        console.log("FormSubmit:", result);
-
-        if (
-            response.ok &&
-            String(result.success).toLowerCase() === "true"
-        ) {
-            replyStatus.textContent =
-                "a sparrow has recieved your message";
-
-            replyForm.reset();
-        } else {
-            replyStatus.textContent =
-                result.message || "message couldn't be sent";
+        if (message) {
+            message.classList.add("visible");
         }
 
-    } catch (error) {
-        console.error("Submission error:", error);
-
-        replyStatus.textContent =
-            "connection error. please try again.";
-    } finally {
-        sendMessage.disabled = false;
-        sendMessage.textContent = "Send your message";
-    }
+        checkFinalSurprise();
+    });
 });
+
+function checkFinalSurprise() {
+    if (openedNotes === 3) {
+        finalSurprise.classList.add("visible");
+        console.log("Final surprise unlocked!");
+    }
+}
+
