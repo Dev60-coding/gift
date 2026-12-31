@@ -252,10 +252,7 @@ header {
     margin-top: 15px;
 }
 
-/* HIDDEN ELEMENTS */
-.hidden {
-    display: none;
-}
+
 
 /* MOBILE NAVBAR */
 @media (max-width: 768px) {
